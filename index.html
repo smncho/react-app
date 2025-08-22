@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Internal Fragmentation Calculator</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+    }
+    label, input, button {
+      display: block;
+      margin-bottom: 15px;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <h2>Internal Fragmentation Calculator</h2>
+
+  <label for="blockSize">Select Block Size:</label>
+  <select id="blockSize">
+    <option value="512">512 bytes</option>
+    <option value="1024">1 KB (1024 bytes)</option>
+    <option value="2048">2 KB (2048 bytes)</option>
+    <option value="4096">4 KB (4096 bytes)</option>
+    <option value="8192">8 KB (8192 bytes)</option>
+  </select>
+
+  <label for="dataSize">Data Size (in bytes): <span id="dataSizeLabel">1024</span></label>
+  <input type="range" id="dataSize" min="1" max="10000" value="1024" oninput="updateLabel()">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div id="result"></div>
+
+  <script>
+    function updateLabel() {
+      document.getElementById('dataSizeLabel').textContent = document.getElementById('dataSize').value;
+    }
+
+    function calculate() {
+      const blockSize = parseInt(document.getElementById('blockSize').value);
+      const dataSize = parseInt(document.getElementById('dataSize').value);
+
+      const blocksNeeded = Math.ceil(dataSize / blockSize);
+      const totalAllocated = blocksNeeded * blockSize;
+      const fragmentation = totalAllocated - dataSize;
+
+      document.getElementById('result').innerHTML = `
+        <strong>Results:</strong><br>
+        Data Size: ${dataSize} bytes<br>
+        Block Size: ${blockSize} bytes<br>
+        Blocks Needed: ${blocksNeeded}<br>
+        Total Allocated: ${totalAllocated} bytes<br>
+        <span style="color:red;">Internal Fragmentation: ${fragmentation} bytes</span>
+      `;
+    }
+  </script>
+</body>
+</html>
